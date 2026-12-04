@@ -10,6 +10,7 @@
 
 import { reviewPostsInTier, postUrl, type Post } from "@lib/iotmReviews";
 import { isStandard } from "@lib/iotms";
+import { shortTitle } from "@lib/archive";
 import StandardMark from "./StandardMark.astro";
 
 interface Props {
@@ -19,8 +20,6 @@ interface Props {
 // One line per post, even when it covers several IOTMs in this tier
 const posts = await reviewPostsInTier(Astro.props.tier);
 const coversSeveral = (post: Post) => Array.isArray(post.data["boxed-iotm"]);
-// Everything here is a review, so "Bat wings: Overview" can just be "Bat wings"
-const shortTitle = (post: Post) => post.data.title.replace(/:\s*(IOTM\s+)?Overview$/i, "");
 ---
 
 {

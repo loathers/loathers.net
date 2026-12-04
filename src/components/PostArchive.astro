@@ -1,0 +1,445 @@
+---
+// PostArchive.astro
+//
+// The /analysis/ post archive: the newest posts as cards, then every older
+// post in a sortable table. Filter chips (post type, Standard) narrow down the
+// table; while a filter is on, the cards step aside and the table lists every
+// match, newest included. The filters live in the address (?type=retro&standard)
+// so a filtered view can be shared.
+//   <PostArchive posts={posts} />
+
+import type { CollectionEntry } from "astro:content";
+import PostCard from "./PostCard.astro";
+import TierMark from "./TierMark.astro";
+import {
+  formatShortDate,
+  postIsStandard,
+  postTier,
+  postType,
+  postUrl,
+  shortTitle,
+  typesIn,
+} from "@lib/archive";
+
+interface Props {
+  /** Newest first */
+  posts: CollectionEntry<"posts">[];
+  /** How many of the newest posts get cards */
+  featured?: number;
+}
+
+const { posts, featured = 3 } = Astro.props;
+const types = typesIn(posts);
+const hasStandard = posts.some(postIsStandard);
+---
+
+<div class="postArchive">
+  <form class="filters" hidden aria-label="Filter posts">
+    <div class="chipList" role="radiogroup" aria-label="Post type">
+      <label>
+        <input type="radio" name="type" value="" checked />
+        <span>All posts</span>
+      </label>
+      {
+        types.map((type) => (
+          <label>
+            <input type="radio" name="type" value={type.key} />
+            <span>{type.plural}</span>
+          </label>
+        ))
+      }
+      {
+        hasStandard && (
+          <label class="check" title="Reviews of IOTMs that are in Standard">
+            <input type="checkbox" name="standard" />
+            Standard only
+          </label>
+        )
+      }
+    </div>
+    <p class="count" aria-live="polite"></p>
+  </form>
+
+  <section class="latest" aria-labelledby="latest-posts">
+    <h2 id="latest-posts">Latest</h2>
+    <div class="cards">
+      {posts.slice(0, featured).map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="archive-posts">
+    <h2 id="archive-posts">Archive</h2>
+    <table class="archiveTable">
+      <thead>
+        <tr>
+          <th scope="col" class="date" data-sort="date" aria-sort="descending">
+            <button type="button">Date<span class="arrow" aria-hidden="true"></span></button>
+          </th>
+          <th scope="col" data-sort="title" aria-sort="none">
+            <button type="button">Post<span class="arrow" aria-hidden="true"></span></button>
+          </th>
+          <th scope="col" class="type" data-sort="type" aria-sort="none">
+            <button type="button">Type<span class="arrow" aria-hidden="true"></span></button>
+          </th>
+          <th scope="col" class="tier" data-sort="tier" aria-sort="none">
+            <button type="button">Tier<span class="arrow" aria-hidden="true"></span></button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          posts.map((post, i) => {
+            const tier = postTier(post);
+            const type = postType(post);
+            const date = formatShortDate(post.data.date);
+            return (
+              <tr
+                data-date={post.data.date.getTime()}
+                data-title={shortTitle(post)}
+                data-type={type.key}
+                data-type-label={type.label}
+                data-tier={typeof tier === "number" ? tier : tier === "several" ? 7 : 8}
+                data-standard={postIsStandard(post) ? "" : undefined}
+                data-featured={i < featured ? "" : undefined}
+                hidden={i < featured}
+              >
+                <td class="date">{date}</td>
+                <td>
+                  <a href={postUrl(post)}>{shortTitle(post)}</a>
+                  <span class="rowMeta">
+                    {date} · {type.label}
+                  </span>
+                </td>
+                <td class="type">{type.label}</td>
+                <td class="tier">
+                  {tier === "several" ? (
+                    <span class="several" title="Rates IOTMs in several tiers">
+                      Several
+                    </span>
+                  ) : tier === null ? (
+                    <span class="none" aria-label="No tier">—</span>
+                  ) : (
+                    <TierMark tier={tier} />
+                  )}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+    <p class="noMatches" hidden>No posts match those filters.</p>
+  </section>
+</div>
+
+<script>
+  function initPostArchive(root: HTMLElement) {
+    const form = root.querySelector<HTMLFormElement>(".filters")!;
+    const latest = root.querySelector<HTMLElement>(".latest")!;
+    const count = root.querySelector<HTMLElement>(".count")!;
+    const noMatches = root.querySelector<HTMLElement>(".noMatches")!;
+    const tbody = root.querySelector<HTMLTableSectionElement>(".archiveTable tbody")!;
+    const headers = [...root.querySelectorAll<HTMLElement>("th[data-sort]")];
+    const rows = [...tbody.rows].map((tr, index) => ({
+      tr,
+      index,
+      date: Number(tr.dataset.date),
+      title: tr.dataset.title!,
+      type: tr.dataset.type!,
+      typeLabel: tr.dataset.typeLabel!,
+      tier: Number(tr.dataset.tier),
+      standard: tr.dataset.standard !== undefined,
+      featured: tr.dataset.featured !== undefined,
+    }));
+    type Row = (typeof rows)[number];
+    const standardBox = form.elements.namedItem("standard") as HTMLInputElement | null;
+    const pickedType = () =>
+      form.querySelector<HTMLInputElement>('input[name="type"]:checked')?.value ?? "";
+
+    // --- Sorting (newest first to start; ties keep that order) ---
+
+    const compare: Record<string, (a: Row, b: Row) => number> = {
+      date: (a, b) => a.date - b.date,
+      title: (a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
+      type: (a, b) => a.typeLabel.localeCompare(b.typeLabel),
+      tier: (a, b) => a.tier - b.tier,
+    };
+
+    function sortBy(key: string, dir: 1 | -1) {
+      const sorted = [...rows].sort((a, b) => compare[key](a, b) * dir || a.index - b.index);
+      tbody.append(...sorted.map((r) => r.tr));
+      headers.forEach((th) =>
+        th.setAttribute(
+          "aria-sort",
+          th.dataset.sort !== key ? "none" : dir === 1 ? "ascending" : "descending",
+        ),
+      );
+      restripe();
+    }
+
+    headers.forEach((th) =>
+      th.querySelector("button")!.addEventListener("click", () => {
+        const current = th.getAttribute("aria-sort");
+        // Dates start newest first; everything else starts A-Z / best tier first
+        const first = th.dataset.sort === "date" ? -1 : 1;
+        sortBy(th.dataset.sort!, current === "none" ? first : current === "ascending" ? -1 : 1);
+      }),
+    );
+
+    // Hidden rows still count for the shared table striping, so stripe the
+    // shown rows here instead
+    function restripe() {
+      let n = 0;
+      for (const tr of tbody.rows) {
+        if (!tr.hidden) tr.classList.toggle("odd", n++ % 2 === 0);
+      }
+    }
+
+    // --- Filtering ---
+
+    function applyFilters() {
+      const type = pickedType();
+      const standard = standardBox?.checked ?? false;
+      const filtering = type !== "" || standard;
+      let shown = 0;
+      for (const row of rows) {
+        const matches = (!type || row.type === type) && (!standard || row.standard);
+        // Unfiltered, the newest posts are already up top as cards
+        row.tr.hidden = !matches || (!filtering && row.featured);
+        if (matches) shown++;
+      }
+      latest.hidden = filtering;
+      count.textContent = filtering ? `${shown} of ${rows.length} posts` : `${rows.length} posts`;
+      noMatches.hidden = shown > 0;
+      restripe();
+      saveToAddress(type, standard);
+    }
+
+    function saveToAddress(type: string, standard: boolean) {
+      const params = new URLSearchParams();
+      if (type) params.set("type", type);
+      if (standard) params.set("standard", "");
+      const query = params.toString().replace(/=(?=&|$)/g, "");
+      history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
+    }
+
+    function loadFromAddress() {
+      const params = new URLSearchParams(location.search);
+      const type = params.get("type") ?? "";
+      const radio = form.querySelector<HTMLInputElement>(`input[name="type"][value="${CSS.escape(type)}"]`);
+      if (radio) radio.checked = true;
+      if (standardBox) standardBox.checked = params.has("standard");
+    }
+
+    form.addEventListener("input", applyFilters);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    loadFromAddress();
+    applyFilters();
+    form.hidden = false;
+  }
+
+  document.querySelectorAll<HTMLElement>(".postArchive").forEach(initPostArchive);
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 10px 0 4px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: rgb(244, 244, 244);
+  }
+
+  .filters[hidden],
+  .latest[hidden],
+  .noMatches[hidden] {
+    display: none;
+  }
+
+  /* Same chips as the tier page's filters: gray until picked */
+  .chipList {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chipList label:not(.check) {
+    display: flex;
+    cursor: pointer;
+  }
+
+  .chipList label:not(.check) input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .chipList label:not(.check) span {
+    padding: 2px 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    background: #fff;
+    color: #444;
+    font-size: 0.9em;
+  }
+
+  .chipList label:not(.check):hover span {
+    border-color: rgb(10, 114, 80);
+  }
+
+  .chipList input:checked + span {
+    background: rgb(10, 114, 80);
+    border-color: rgb(10, 114, 80);
+    color: white;
+    font-weight: bold;
+  }
+
+  .chipList input:focus-visible + span {
+    outline: 2px solid rgb(10, 114, 80);
+    outline-offset: 2px;
+  }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 8px;
+    font-size: 0.9em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .count {
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  h2 {
+    margin: 18px 0 8px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* --- Table (the site's usual table look, set in layout.module.css) --- */
+
+  .archiveTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+  }
+
+  .archiveTable tbody tr {
+    background: rgb(215, 215, 215);
+  }
+
+  .archiveTable tbody tr.odd {
+    background: rgb(232, 232, 232);
+  }
+
+  @media (hover: hover) {
+    .archiveTable tbody tr:hover {
+      background: #fff;
+    }
+  }
+
+  .archiveTable td a {
+    color: #984646;
+    font-weight: bold;
+  }
+
+  td.date {
+    white-space: nowrap;
+  }
+
+  th.tier,
+  td.tier {
+    text-align: center;
+  }
+
+  td.tier :global(.tierMark) {
+    min-width: 4.5em;
+  }
+
+  .several {
+    display: inline-block;
+    min-width: 4.5em;
+    border: 1px dashed #888;
+    border-radius: 4px;
+    background: #fff;
+    color: #555;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+
+  .none {
+    color: #888;
+  }
+
+  /* Only on phones, where the date and type columns fold in under the title */
+  .rowMeta {
+    display: none;
+  }
+
+  th[data-sort] button {
+    all: unset;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  th[data-sort] button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  .arrow::after {
+    content: "↕";
+    margin-left: 4px;
+    opacity: 0.5;
+  }
+
+  th[aria-sort="ascending"] .arrow::after {
+    content: "▲";
+    opacity: 1;
+  }
+
+  th[aria-sort="descending"] .arrow::after {
+    content: "▼";
+    opacity: 1;
+  }
+
+  .noMatches {
+    margin: 10px;
+    font-style: italic;
+  }
+
+  @media (max-width: 760px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .archiveTable .date,
+    .archiveTable .type {
+      display: none;
+    }
+
+    .rowMeta {
+      display: block;
+      margin-top: 2px;
+      color: #555;
+      font-size: 0.85em;
+    }
+  }
+</style>
