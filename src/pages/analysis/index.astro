@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import Warning from "@components/Warning.astro";
 import PostArchive from "@components/PostArchive.astro";
 import { getPostsBySection } from "@lib/posts";
 
@@ -9,7 +8,6 @@ const posts = await getPostsBySection("analysis");
 
 <BaseLayout pageTitle="Analysis" pathName="/analysis">
   <h1>Speedgame Analysis</h1>
-  <!-- Placeholder intro: rewrite me -->
   <p>
     This is our landing spot for analysis regarding speedrunning the Kingdom of Loathing. We review IOTMs (new and old!), discuss paths, and provide strategy guides. Read some stuff, learn more about the game, get mad at us for our opinions!
   </p>
