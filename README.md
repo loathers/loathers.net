@@ -273,5 +273,9 @@ I'm going to be real with you: this is the first modern-ish website I'd built, a
 
 I will also note -- although the site doesn't look AMAZING, it looks OK, and further layout overrides will need to be approved through me. I did a lot of work on this thing, and any core layout change that adds -any- possible overhead to generating content will probably be rejected and/or heavily pushed on. (Sorry -- managed a bunch of blogs in my time. Every piece of additional friction on content contributors will make it hard to impossible to get people to write anything for the site, and it'll just become me toiling away. I will note: I wrote this paragraph when we started this site in 2023 and we get maybe 1-2 posts from not-me per year. So friction has still been enough to prevent frequent contributors. But hey: we still get SOME. Thanks to TES and Phill and Fraz and others!)
 
+### Troubleshooting: dev server shows stale post data
+
+If you add a field to `src/content.config.ts` (like `boxed-iotm`), `npm run dev` may keep showing old copies of posts without that field, even though `npm run build` is fine. The dev server caches posts and only re-reads one when its file changes. To clear the cache, restart the dev server with `npx astro dev --force`. The live site is never affected.
+
 ## To-Do List
 This was once an actual to-do list, but has migrated to GitHub issues. Because I'm an adult. I'm 40. (Man, I don't know why I said that, I'm not 40 yet.)

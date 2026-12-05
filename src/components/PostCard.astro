@@ -1,0 +1,139 @@
+---
+// PostCard.astro
+//
+// One post as a card on the archive pages: its type, title, date and author,
+// the tier for IOTM reviews, and a teaser cut off after a few lines. The whole
+// card is the link.
+//   <PostCard post={post} />
+//   <PostCard post={post} showType={false} />   (on a page of one type)
+
+import type { CollectionEntry } from "astro:content";
+import TierMark from "./TierMark.astro";
+import { formatDate, getExcerpt } from "@lib/posts";
+import { postTier, postType, postUrl } from "@lib/archive";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  /** Show the post type above the title (default true) */
+  showType?: boolean;
+}
+
+const { post, showType = true } = Astro.props;
+const tier = postTier(post);
+---
+
+<div class="postCard">
+  <div class="top">
+    {showType && <span class="type">{postType(post).label}</span>}
+    {
+      tier === "several" ? (
+        <span class="several" title="Rates IOTMs in several tiers">
+          Several tiers
+        </span>
+      ) : (
+        tier !== null && <TierMark tier={tier} link={false} />
+      )
+    }
+  </div>
+  <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+  <p class="byline">
+    {formatDate(post.data.date)} · {post.data.author}
+  </p>
+  <p class="teaser">{getExcerpt(post, 260)}</p>
+</div>
+
+<style>
+  .postCard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 14px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: rgb(244, 244, 244);
+  }
+
+  .postCard:hover {
+    border-color: rgb(10, 114, 80);
+    background: #fff;
+  }
+
+  .postCard:has(a:focus-visible) {
+    outline: 2px solid rgb(10, 114, 80);
+    outline-offset: 2px;
+  }
+
+  .top:empty {
+    display: none;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85em;
+  }
+
+  .type {
+    color: #555;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.9em;
+  }
+
+  .several {
+    padding: 0 6px;
+    border: 1px dashed #888;
+    border-radius: 4px;
+    background: #fff;
+    color: #555;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  h3 {
+    margin: 2px 0 0;
+    font-family: Arial Black, Arial, Verdana;
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  h3 a {
+    color: #984646;
+    text-decoration: none;
+  }
+
+  /* Stretch the title's link over the whole card */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  .byline {
+    margin: 0;
+    color: #555;
+    font-size: 0.85em;
+  }
+
+  .teaser {
+    margin: 4px 0 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.45;
+    font-size: 0.95em;
+  }
+</style>
