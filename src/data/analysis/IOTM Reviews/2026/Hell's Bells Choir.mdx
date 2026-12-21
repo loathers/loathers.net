@@ -1,0 +1,135 @@
+---
+title: "Hell's Bell Choir: Overview"
+date: "2026-12-16"
+slug: "2026-12-hells-bell-choir"
+author: "Captain Scotch"
+section: "analysis"
+tag: "IOTM Overview"
+boxed-iotm: "boxed Hell's Bell Choir"
+excerpt: "The Hell's Bell Choir is a workshed item. Use it to play songs in KOL, and summon up some dreadful cenobites to shove monsters out of the way and do various fun things to speed up your runs."
+---
+
+import Step from "@components/Step.astro";
+import Table from "@components/Table.astro";
+import TierMark from "@components/TierMark.astro";
+
+To close out 2026's slate of IOTMs, the powers that be have seen fit to give us a workshed. This is part of a long and storied tradition of releasing worksheds with 3 or fewer months remaining in a year, ensuring that the standard lifecycle of the workshed is essentially a year shorter than an early-year workshed. 2024's Takerspace, 2022's Model Train Set, and 2021's Cold Medicine Cabinet were all December worksheds; 2019's Diabolic Pizza Cube was a November workshed. That's **five straight** worksheds that were active for (effectively) just six challenge paths. It is extremely funny to me that they keep doing this. Worksheds tend to be pretty powerful and mechanically rich, and this is no exception; there is some level of humor in putting in all the work to build these powerful unique tools and then have to figure out a new one a year earlier than you would otherwise if you simply released it a month later. Extremely funny stuff. Better get to work analyzing, so we can all prepare for next year's standard!
+
+## General Summary
+
+The Hell's Bells Choir is a workshed item. When installed in your workshed, you get a cute artistic interface with seven bells. If you ping the bells, you get sound! That's right -- there's something in the game other than the effect description to [Tropical Contact High](https://wiki.kingdomofloathing.com/Tropical_Contact_High) that plays music.[^1] Fun stuff. Each bell can be placed on their own pedestal or adjusted to a raised position. For the purposes of this article, we will refer to the raised position as "1" and the lowered position as "0." (This matches the game's internal reference; `/hellsbells 1010011` is an example of an in-game chat command that sets bells 1, 3, 6, and 7 to the raised position while the rest stay lowered.)
+
+The workshed performs two primary functions. First, the placement of the first four bells gives you a combat effect that happens in all combats. The effects are:
+
+- A few extra post-combat substats (1-3 mus, mys, or mox... or 1 of each)
+- HP/MP restoration (10 HP, 10 MP... or 5 of both)
+- An extra 10 meat per fight
+- +1 extra familiar experience per fight
+- Passive damage each round, tuned to any element (or basic physical damage)
+
+The final three bells cause a demon to be summoned that replaces a certain monster in each zone. The replacement only happens on natural encounters; this means it **does not work** on Peridot/Map the Monsters selections. The demons can replace a total of 66 monsters. There are seven different possible demons associated with the configuration of your last three bells:
+
+- 001 gives you a **knife-faced demon**; these demons have a higher cap on their scaling stats, and can scale up to 10,000 attack, defense, and HP.
+- 010 gives you a **vibrating demon**; the first 7 vibrating demons you encounter per day are free.
+- 011 gives you a **collector demon**; these act as a sort of portable version of the refracted gaze effect from the <a href="/analysis/2025-10-blood-cubic-zirconia">Blood Cubic Zirconia</a>. A collector will refract the drop table of every monster in the zone other than the monster that the collector replaced.
+- 100 gives you a **boozehound demon**; these drop a collection of 3 booze items, but only drops a maximum of 3 per day. (The booze is a 30% drop of size 2 awesome quality, with 5.5 adv/drunk and 66 turns of an effect with +66% init, +66% pickpocket, and +66% booze drop)
+- 101 gives you an **abdominous demon**; these drop a collection of 3 food items, but only drops a maximum of 3 per day. (The food is a 30% drop of size 2 awesome quality, with 5.5 adv/full and 66 turns of an effect with +6 fam weight, +6 stats/fight, and +66% food drop)
+- 110 gives you an **overdressed demon**; these have a huge drop table of hellish equipment. The equipment is a low drop rate (at 10% for the base items and 5% for the accessories), but can be yellow-rayed. The outfit bonus for wearing all 4 pieces of the outfit is +6 familiar experience per fight.
+- 111 gives you an **attentive demon**; very rarely, these drop a [black sunglasses case](https://wiki.kingdomofloathing.com/Black_sunglasses_case), which can be used to create an untradable item that cuts 20% off the duration of all "Everything Looks" effects; that is, when using a spitball from the <a href="/analysis/2025-04-april-shower-thoughts/">April Shower calendar</a> with the black sunglasses equipped, you only get 80 turns of ELY rather than 100.
+
+In order to select which monster the demon replaces, there's a lot of fun and spicy math you can do. [This worksheet](https://docs.google.com/spreadsheets/d/1246LyTtltmoHxFrWTdNBViADrou-nqW4xrSPz62Rehc/edit?pli=1&gid=1239642567#gid=1239642567) allows you to avoid doing spicy math and just reference a Google Sheet.
+
+## Speedrun Applicability: the Effects
+
+The fiddly little in-combat effects are where we'll start, because they're pretty easy to knock out. In a nutshell: they aren't very useful. The only one of particular note is the familiar experience, and it's a pretty tiny boon. You end up having about 250-350 resolved combats in a given run; +1 on each of those is useful, but you also aren't using familiars that really thirst for experience -that- often in your run. It probably amounts to about 50 extra XP per day on a familiar that cares about it; pretty decent, but nothing to write home amount. Beyond that, the rest are effectively useless.
+
+## Speedrun Applicability: the Cenobites
+
+The demons, however, are interesting. So interesting that I'm going to talk about different demons (mostly) individually, as they are all interesting and valuable and demand slightly different strategies for use. These are ordered (roughly) by the amount of value you can glean from the given demon.
+
+<Step n={1}>Free Fights in Delay (the Vibrating Demon)</Step>
+
+The vibrating demon is extremely simple. The first 7 of them you encounter each day are free. Because the demons replace a given monster in a zone you're adventuring in, this is a straightforward 7 turns saved by transforming 7 delay turns into 7 free fights.
+
+<Step n={2}>Refracting Items (the Collector Demon)</Step>
+
+The collector demon takes a bit more effort, but is still valuable -- and will be way, way more valuable in a few years. As a recap, the "refracted gaze" effect from the <a href="/analysis/2025-10-blood-cubic-zirconia">Blood Cubic Zirconia</a> allows you to replace a monster's drop table with all drops available in a given zone -other- than the monster whose drops you are replacing. Assuming you are in a zone with a bunch of valuable drops and some monsters you don't really want to fight, you can use the collector demon to turn a wasted encounter into an encounter that yields valuable loot. Because this one is a bit harder than the last one, I thought it would be useful for me to provide a bunch of concrete examples of this, as well as the bell configuration that enables it.
+
+- **Cobb's Knob Harem:** replace the Harem Guard with the collector as a YR target to collect both the perfume and the harem girl drops in one fight. The right configuration for this is **0000-011**.
+- **Defiled Nook:** replace the Party Skelteon with the collector to collect two evil eyes instead of zero. (Note that this is inherently a bit worse than using a natural refract, as a BCZ-refracted Skelteon gives two evil eyes and 1 evilness naturally, and you miss out on the natural evilness proc.) The right configuration for this is **0000-011**.
+- **The Goatlet:** replace the sabre-toothed goat or the drunk goat with the collector to give you a 2/3 shot of getting a goat milk. If you hit the collector, you can swap collector on your next turn, as the monster the collector replaces will get rejection rate. The right configuration for this is **0000-011** for sabre-toothed goat replacement & **0010-011** for drunk goat replacement.
+- **Twin Peak:** replace one of the six non-topiary golems with the collector to change your odds from a 33% chance of hitting a monster with rusty hedge trimmers into a 44% chance of the same. The configurations are 0000-011, 0001-011, 0010-011, 0100-011, 0101-011 for replacement of the big wheelin' twins, mismatched twins, bubblemint twins, troll twins, and creepy ginger twins respectively.
+- **Penultimate Fantasy Airship:** replace the Protagonist with the collector to give yourself a superior YR target in the zone. Ideally, in the airship, you'd grab a lot of 10% drops (with special focus on the amulet of extreme plot significance and the mohawk wig), but you also benefit a bit from more soft green echo eyedrop antidotes, the umbrella from the spunky princess, and the metallic A from the MagiMechTech MechaMech. The right configuration for this is **0101-011**.
+- **The Hidden City:** replace... any number of things! I need some sub-bullets!
+  - In the Hidden Park, you should replace the assault squad (0001) or the blowgunner (0010) with the collector to give yourself an extra shot at the pygmy janitor's book of matches.
+  - In the Hidden Bowling Alley, you should replace the pygmy orderlies (0011) with the collector to make the zone entirely useful, where every fight is either free (via Bowl of Scorpions for drunk pygmy killing) or yielding a bowling ball.
+  - Depending on whether you use a sneak source on it, you might consider replacing either accountants (via 0011 for Apartment or 0010 for Office, once you've received the full files) or shamans (via 0000 if you can drink alcohol and are using cursed punch to accumulate your curses) with the collector to try and snag a few extra short writs of habeas corpus from the pygmy witch lawyer. This is especially cute, since you can pre-olfact the useful monster prior to swapping the collector out.
+- **The Copperhead Club:** replace the Mob Penguin Capo or the fan dancer with the collector to try and snag a few more cocktails (for potential Zeppelin progress reasons) and waiter disguises (for potentially saving a turn on the last Shen noncombat). The configurations are **0100-011** for the Mob Penguin Capo and **0001-011** for the fan dancer.
+- **The Mob of Zeppelin Protestors:** replace the Jefferson pilot with the collector. If you happen to be adventuring in the mob (which may happen next year, with more constrained clovers!), you'd love to get a lot of cigarette lighters, eagle feathers, lynyrd gear, and fleetwood chains here. The right configuration for this is **0010-011**.
+- **Whitey's Grove:** replace the white chocolate golem with the collector, in order to get both a lion oil and a bird rib from the golem. The right configuration for this is **0011-011**.
+- **The Oasis:** replace the Oasis Monster with the collector, in order to get the drum machine as well as a mojo filter and a Tuesday's Ruby. The right configuration for this is **0011-011**.
+- **The Middle Chamber:** replace the tomb asp with the collector to get tomb ratchets from 2/3 of the zone's monsters. You'd lightly prefer asp over servant since the servant can be banished in the upper chamber a bit more efficiently. The right configuration for this is **0001-011**.
+
+Now, having covered this, all of this deserves an enormous caveat. Almost every single one of these is inferior to simply using a natural refract from the BCZ on a fish summoned up from your monodent. Recall that you cannot generate these monsters using things like Peridot, which makes a lot of these strictly worse than simply doing the obvious refract/feesh. However, it's still worth calling these options out, for one simple reason: you do not have enough refracts in a run to cover all of these, and most of these are useful probabilistically anyway. With the exception of the Party Skelteon (which is strictly better at +1 evilness per fight), all of these give you an opportunity to skip having to do a natural refract or skip having to do a banish. (Also, as previously noted, BCZ rotates next December, and all of this will become WAY more valuable at that point.)
+
+<Step n={3}>Familiar Experience (the Overdressed Demon)</Step>
+
+The rest of these should be a lot shorter than the collector's section. The overdressed demon drops a ton of gear. For the most part, the gear is questionably useful; the enchants on the individual item feature +66% weapon/spell damage, +6% meat drop, +6 ML, and +66 DA. However, the actual power of the outfit is in the outfit effect, which gives you +6 familiar experience per fight. This takes four slots, but it is ousting four slots that are essentially empty for familiar experience effects in-run. So long as we have familiars that thirst for extra familiar experience, this outfit is well worth one yellow ray, and being able to shove it into a delay zone makes it nearly costless.
+
+<Step n={4}>Cool Consumables (the Abdominous & Boozehound Demons)</Step>
+
+Both of these demons drop consumables that are worth your time. They'll drop a max of three of their consumables per day; you can get all three in one fight if you go in with >234% item drop bonus. As noted earlier, the consumables are solid turngen for their size, filling 6 fullness and 6 drunkenness per day with 66 adventures generated. But they also give you 198 total turns of two effects, with one giving +66% init and +66% booze drop, and the other giving +6 familiar weight and +66% food drop. All of that is valuable, and worth two turns per day of snagging these cats in delay each day.
+
+<Step n={5}>Boosting Stats with Scaling Fights (the Knife-Faced Demon)</Step>
+
+In older metas, like that of the Neverending Party, this would've been considered one of the sickest possible demons, allowing you to turn delay fights into high-cap scaling monsters. Unfortunately for the Hell's Bells, this doesn't quite hit the same way when Monodent has already let us do that for free. If you don't have the monodent and you don't have the Interesting Coin, this may be a useful fallback. But most people won't ever be encountering these guys in-run.
+
+<Step n={6}>One Incredible Softcore Pull (the Attentive Demon)</Step>
+
+In a hardcore run, you absolutely do not want to fight attentive demons. There's literally no reason to -- its drop is a super-rare container item that you cannot use in-run. However: the item within the container itself (the black sunglasses) _absolutely rules_, and is a phenomenal softcore pull that you should take some effort to generate in your aftercore farming turns.
+
+As discussed previously, the value of the sunglasses is that it immediately cuts 20% off of any Everything Looks X effect whenever you acquire the effect. To give some context on how many more valuable extras you get from this, let's look at the number of extras of each Everything Looks variety you'd get in a 1/300 run. (This was picked because noway258 recently completed a 1/300 standard run, making that the mark to beat going forward.)[^2]
+
+<Table compact>
+
+| Standard Duration | Color                   | Ability                                              | Number in a 1/300 run | Extras w/ Sunglasses |
+| :---------------: | ----------------------- | ---------------------------------------------------- | :-------------------: | :------------------: |
+|        100        | Everything Looks Yellow | freekill/yellow ray via April Shower Thoughts (2025) |           3           |        +0[^3]        |
+|        50         | Everything Looks Purple | copy via Roman Candelabra (2024)                     |           6           |          +1          |
+|        50         | Everything Looks Beige  | summon via crepe paper parachute cape (2025)         |           6           |          +1          |
+|        30         | Everything Looks Green  | freerun via Spring Shoes (2024)                      |          10           |          +2          |
+|        30         | Everything Looks Red    | freekill via Everfull Darts Holster (2024)           |          10           |          +2          |
+|        40         | Everything Looks Green  | freerun via tattered scraps of paper                 |           7           |          +2          |
+|        100        | Everything Looks Red    | freekill via wrath enthusiast                        |           3           |          +1          |
+
+</Table>
+
+This means you get 2 more freeruns, 2 more freekills, 1 more purple copy, and 1 more crepe paper summon in the current standard meta by pulling the sunglasses. That's a downright excellent pull, up there with some of the best pulls in the game.[^3]
+
+Note, however, that I said _current_ standard meta -- the Candelabra, Dart Holster, and Spring Shoes are all about to rotate. That said, we have a few replacements for all of those. For ELG free runs, you can use tattered scraps of paper, using your sword of s-words to generate enough of them in a run; that still gives you +2 usable freeruns per run. This crimbo has also bestowed upon us a new freekill source via Everything Looks Red. So you still get +1 freekill per run. With one more freekill and two more freeruns, this guy is still absolutely worth a pull. Get one now!
+
+## 2026 In-Standard Synergies
+
+- The choir synergizes well with all available banishes -- even the turn-taking ones. Because you need to naturally encounter monsters in order to encounter a replacement cenobite, if you're trying to generate more fights with a particular monster, banishing other monsters is an easy way to increase your odds of grabbing, say, your free vibrating demon in a delay zone. I am going to ignore the 2024 banishes, since they're about to cycle out. But banishes that will benefit you here in forcing encounters with your demon of choice include but are not limited to:
+  - Punch Out Your Foe via <a href="/analysis/2025-03-leprecondo">Leprecondo</a> (2025) -- (also a free run, might not want it for this purpose)
+  - Throw a Lightning Bolt from <a href="/analysis/2025-09-monodent">Monodent of the Sea</a> (2025)
+  - Mark Your Territory from consuming one of <a href="/analysis/2025-10-blood-cubic-zirconia/">BCZ</a>'s Pheromone Cocktails (2025)
+  - Heartstone: GONE via <a href="/analysis/2026-02-heartstone">Heartstone</a> (2026)
+  - Pitching an "ice them out" finisher with the <a href="/analysis/2026-04-baseball-diamond/">Baseball Diamond</a> (2026)
+  - Banishing via an underwater or indoor acorn with the <a href="/analysis/2026-11-legendary-acorndion">Legendary Acorndion</a> (2026)
+  - Batter Up from the base Seal Clubber skills
+- The <a href="/analysis/2025-06-beret/">Prismatic Beret</a> (2025) really, really wants you to grab the Overdressed Demon's outfit pieces. This is because they are 66 power, a unique power level that essentially doubles the amount of seeds you have access to with the Beret. I haven't run the numbers on how many effects this unlocks, but man, it's a BUNCH. It increases the annoyance of planning out your beret usage, but it is a nice boost for an annoying IOTM.
+- The familiar experience in this IOTM -- both the +6 from the overdressed outfit and the +1 from the 1001 configuration -- synergizes with all familiars that demand experience to operate successfully. That includes the about-to-cycle <a href="/analysis/2024-01-chest-mimic">Chest Mimic</a> (2024) and the still-got-a-year <a href="/analysis/2025-07-cooler-yeti">Cooler Yeti</a> (2025).
+- As noted, the black sunglasses synergize _hard_ with items that generate Everything Looks Color effects. In items that are about to cycle, that includes the <a href="/analysis/2024-02-spring-shoes/">Spring Shoes</a> (2024), <a href="/analysis/2024-07-roman-candelabra/">Roman Candelabra</a> (2024), and the <a href="/analysis/2024-03-dart-holster">Everfull Dart Holster</a> (2024). In standard-relevant items that will remain as such next year, that includes the <a href="/analysis/2025-04-april-shower-thoughts/">April Shower calendar</a> (2025), the Grimoire of Wrath (from 2026 Crimbo), and the crepe paper parachute cape (a 2025 ascension reward).
+
+## Overall Rating
+
+We'd rate the Hell's Bells Choir a <TierMark tier={1} /> IOTM. It's really good! You save seven turns from the vibrating demon's contributions alone. Outside of the vibrating demon, you have: perhaps 1-2 turns from the collector demons (which will rise by a few once BCZ leaves standard), a softcore pull that's worth 2-3 turns per day going forward and perhaps 5+ in the current meta, a massive leveling boost for anyone who lacks the other billion leveling items in standard, and a huge amount of familiar experience. It's quite a strong contender, and well worth your time. And lucky for you, Mr. Accessories are lower than they've been in almost half a decade, so the choir is cheaper than the usual IOTM. Pick one up, even if it's only going to benefit you for six paths.
+
+[^1]: With music along with the 3D maze of the <a href="/analysis/2026-10-black-rose-garden/">Black Rose Garden</a>, we're getting closer and closer to the Super Mario 64 equivalent of Kingdom of Loathing. Before you know it, TPTB are going to discover polygons. Watch out!
+
+[^2]: One thing to keep in mind: in a 1/300 run, you have to reserve the last 12 turns for the sorceress' tower, which means everything you do with your Everything Looks X effects must be completed by turn 1/288.
+
+[^3]: The only reason this is 0 is that you only get 3 spitballs per day. You would be able to fit an extra if you had another spitball; in current standard, this means you can get +1 yellow ray from roman candelabra for your last ray, but this is complicated enough I threw it into a footnote.
+
+[^4]: ... and in unrestricted, you get an extra zone copy with your eagle and an extra yellow ray, since you can use 2022's Jurassic Parka freekill YR one more time for four total. Though it's worth noting that in unrestricted your run is also way fewer turns, we're down to somewhere around 1/100 type turncounts in bleeding edge unrestricted. Which is wacky.
