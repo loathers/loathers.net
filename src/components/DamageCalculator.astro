@@ -19,6 +19,12 @@
 // (not 20-25%) end of the monster-attack term and skip the triangular
 // roll distribution entirely.
 //
+// checked against three in-game fights on 2026-12-27 (thanks, soup aka noway258!),
+// which showed that fixed-attack and scaling monsters work differently:
+//   - fixed:   attack = (base + ML) * (1 + %ML) & 25% uses just base attack
+//   - scaling: attack = (moxie + bonus + ML * (1 + %ML)) * (1 + %ML), so %ML
+//              hits your ML twice, and the 25% term uses the full attack
+//
 // Three independent damage "lanes" are computed from one shared monster
 // attack, because Flared Nostrils only touches Stench and physical
 // damage never takes an elemental-resistance term:
@@ -29,7 +35,7 @@
 interface Props {
   /** Flat +Monster Level. */
   defaultFlatML?: number;
-  /** Percentage Monster Level bonus; one of 0, 20, 25, 45. */
+  /** Percentage Monster Level bonus, all sources added together. */
   defaultPercentML?: number;
   /** Player moxie. */
   defaultMoxie?: number;
@@ -41,8 +47,12 @@ interface Props {
   defaultRes?: number;
   /** Whether the player is a Mysticality class (Sauceror/Pastamancer). */
   defaultMystClass?: boolean;
-  /** The monster's base attack, before ML is added. 0 means "use the player's moxie" (scaling free-fights). */
+  /** Whether the monster's attack scales with the player's moxie. */
+  defaultScaling?: boolean;
+  /** A fixed monster's base attack, before ML is added. */
   defaultBaseAttack?: number;
+  /** What a scaling monster adds to the player's moxie. Can be negative. */
+  defaultScaleBonus?: number;
   /** Whether the Maiden's unique familiar equipment is equipped. */
   defaultEquip?: boolean;
   /** Whether the player has the "Flared Nostrils" effect. */
@@ -57,7 +67,9 @@ const {
   defaultDA = 0,
   defaultRes = 2,
   defaultMystClass = false,
+  defaultScaling = false,
   defaultBaseAttack = 100,
+  defaultScaleBonus = 0,
   defaultEquip = true,
   defaultFlaredNostrils = false,
 } = Astro.props;
@@ -167,9 +179,19 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
         <h4 class="dmgCalc-col-title">The Fight</h4>
 
         <div class="dmgCalc-row">
-          <label for={`${uid}-baseatk`}
-            >Monster's Base Attack (0 = scaling)</label
-          >
+          <label for={`${uid}-type`}>Monster Type</label>
+          <select id={`${uid}-type`} class="dc-type">
+            <option value="fixed" selected={!defaultScaling}
+              >Fixed attack</option
+            >
+            <option value="scaling" selected={defaultScaling}
+              >Scales with your Moxie</option
+            >
+          </select>
+        </div>
+
+        <div class="dmgCalc-row dc-fixed-row" hidden={defaultScaling}>
+          <label for={`${uid}-baseatk`}>Monster's Base Attack</label>
           <input
             id={`${uid}-baseatk`}
             class="dc-baseatk"
@@ -177,6 +199,17 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
             min="0"
             step="1"
             value={defaultBaseAttack}
+          />
+        </div>
+
+        <div class="dmgCalc-row dc-scaling-row" hidden={!defaultScaling}>
+          <label for={`${uid}-bonus`}>Monster's Scaling Bonus</label>
+          <input
+            id={`${uid}-bonus`}
+            class="dc-bonus"
+            type="number"
+            step="1"
+            value={defaultScaleBonus}
           />
         </div>
 
@@ -197,14 +230,13 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
         </div>
 
         <p class="dmgCalc-hint">
-          Leave "Monster's Base Attack" at 0 for scaling monsters (sausage
-          goblin, hackers, etc.) — their base attack equals your Moxie, so will
-          be tethered to the Moxie entry. Enter a value directly for
-          fixed-attack monsters like the Batsnake (160) or Big Wisnewski (250).
-          Scaling monsters' attack caps (e.g. 10,000 for the sausage goblin)
-          aren't modeled here, so double-check you're not past the cap. (You
+          Fixed monsters have a set attack, like the Batsnake (160) or Big
+          Wisniewski (250). Scaling monsters (sausage goblin, hackers, etc.)
+          start from your Moxie, and some add a bonus: hackers add 9, and
+          sausage goblins add 1, plus 2 for each one you've fought today. Leave
+          it at 0 if you aren't sure. Attack caps aren't modeled here. You
           aren't getting past 10,000 in standard, but you might get past 500 for
-          the summonable pasta fights.)
+          the summonable pasta fights.
         </p>
       </div>
     </div>
@@ -297,6 +329,10 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
     const mystSelect = container.querySelector<HTMLSelectElement>(".dc-myst")!;
     const baseAtkInput =
       container.querySelector<HTMLInputElement>(".dc-baseatk")!;
+    const typeSelect = container.querySelector<HTMLSelectElement>(".dc-type")!;
+    const bonusInput = container.querySelector<HTMLInputElement>(".dc-bonus")!;
+    const fixedRow = container.querySelector<HTMLElement>(".dc-fixed-row")!;
+    const scalingRow = container.querySelector<HTMLElement>(".dc-scaling-row")!;
     const equipSelect =
       container.querySelector<HTMLSelectElement>(".dc-equip")!;
     const flaredSelect =
@@ -359,17 +395,28 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
       const res = parseFloat(resInput.value) || 0;
       const isMyst = mystSelect.value === "yes";
 
-      // Scaling free-fight summons (sausage goblin, etc.) attack with a base
-      // equal to the player's Moxie; a value of 0 in the field means "scaling".
-      const enteredBaseAtk = Math.max(0, parseFloat(baseAtkInput.value) || 0);
-      const baseAtk = enteredBaseAtk > 0 ? enteredBaseAtk : moxie;
+      const isScaling = typeSelect.value === "scaling";
+      fixedRow.hidden = isScaling;
+      scalingRow.hidden = !isScaling;
 
       const hasEquip = equipSelect.value === "yes";
       const hasFlared = flaredSelect.value === "yes";
 
-      const monsterAttack = (baseAtk + flatML) * (1 + pctML / 100);
+      const pctMult = 1 + pctML / 100;
+      let monsterAttack: number;
+      let bonusDamage: number;
+      if (isScaling) {
+        // The game applies %ML to your ML, then again to the whole total.
+        const scaledBase = moxie + (parseFloat(bonusInput.value) || 0);
+        monsterAttack = (scaledBase + flatML * pctMult) * pctMult;
+        bonusDamage = 0.25 * monsterAttack;
+      } else {
+        const baseAtk = Math.max(0, parseFloat(baseAtkInput.value) || 0);
+        monsterAttack = (baseAtk + flatML) * pctMult;
+        bonusDamage = 0.25 * baseAtk; // ignores ML
+      }
       const preReduction =
-        Math.max(0, monsterAttack - moxie) + 0.25 * monsterAttack - dr;
+        Math.max(0, monsterAttack - moxie) + bonusDamage - dr;
       const absorbFrac = absorbFraction(da);
 
       // Elemental lane: Hot / Cold / Spooky / Sleaze.
@@ -420,7 +467,9 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
     daInput.addEventListener("input", recalc);
     resInput.addEventListener("input", recalc);
     mystSelect.addEventListener("change", recalc);
+    typeSelect.addEventListener("change", recalc);
     baseAtkInput.addEventListener("input", recalc);
+    bonusInput.addEventListener("input", recalc);
     equipSelect.addEventListener("change", recalc);
     flaredSelect.addEventListener("change", recalc);
 
@@ -474,6 +523,10 @@ const uid = `dc-${Math.random().toString(36).slice(2, 9)}`;
     flex-direction: column;
     gap: 4px;
     margin-bottom: 10px;
+  }
+
+  .dmgCalc-row[hidden] {
+    display: none;
   }
 
   .dmgCalc-row label {
