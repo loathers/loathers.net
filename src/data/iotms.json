@@ -1,6 +1,6 @@
 {
   "sheet": "https://docs.google.com/spreadsheets/d/1pDTE8VhuSyH03xvkVW5JGvTQf7PYitaNGLMHLVXz_5A/",
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "iotms": [
     {
       "name": "Apathargic Bandersnatch",
@@ -470,19 +470,6 @@
       }
     },
     {
-      "name": "boxed Heartstone",
-      "year": 2026,
-      "tier": 1,
-      "accountBound": true,
-      "benefits": {
-        "summonOrCopy": "indirect",
-        "freeKills": "indirect",
-        "freeRuns": "indirect",
-        "buffGen": "direct",
-        "itemGen": "direct"
-      }
-    },
-    {
       "name": "boxed Hell's Bell Choir",
       "year": 2026,
       "tier": 1,
@@ -740,6 +727,19 @@
       }
     },
     {
+      "name": "packaged Monodent of the Sea",
+      "year": 2025,
+      "tier": 2,
+      "accountBound": true,
+      "benefits": {
+        "summonOrCopy": "indirect",
+        "freeRuns": "indirect",
+        "buffGen": "direct",
+        "replacer": "direct",
+        "leveling": "direct"
+      }
+    },
+    {
       "name": "packaged prismatic beret",
       "year": 2025,
       "tier": 2,
@@ -757,6 +757,19 @@
       "benefits": {
         "freeKills": "direct",
         "turnbloat": "direct"
+      }
+    },
+    {
+      "name": "boxed Heartstone",
+      "year": 2026,
+      "tier": 2,
+      "accountBound": true,
+      "benefits": {
+        "summonOrCopy": "indirect",
+        "freeKills": "indirect",
+        "freeRuns": "indirect",
+        "buffGen": "direct",
+        "itemGen": "direct"
       }
     },
     {
@@ -1592,19 +1605,6 @@
       "benefits": {
         "freeFights": "direct",
         "sneaks": "indirect"
-      }
-    },
-    {
-      "name": "packaged Monodent of the Sea",
-      "year": 2025,
-      "tier": 4,
-      "accountBound": true,
-      "benefits": {
-        "summonOrCopy": "indirect",
-        "freeRuns": "indirect",
-        "buffGen": "direct",
-        "replacer": "direct",
-        "leveling": "direct"
       }
     },
     {

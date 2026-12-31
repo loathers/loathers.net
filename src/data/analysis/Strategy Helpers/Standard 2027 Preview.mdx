@@ -1,0 +1,193 @@
+---
+title: "Standard 2027 Preview"
+date: "2027-01-01"
+slug: "standard-2027-preview"
+author: "Captain Scotch"
+section: "analysis"
+tag: "Strategy Helpers"
+toc: true
+---
+
+import Table from "@components/Table.astro";
+import TierMark from "@components/TierMark.astro";
+
+Good morning, and welcome to 2027! For today's Loathers article, we're going to do something a mite different from what we normally do around here. Instead of reviewing the most recent IOTM, we're going to preview the Kingdom of Loathing 2027 Standard Set. One of my favorite things about KOL is how _differentiated_ the yearly varieties of Standard feel. There are certain things you get used to after using a specific suite of IOTMs over a few years, and it's always fun to stretch new optimizations and figure out new ways to use the tools we have left over after a bunch of the old stuff cycles out. So today, I am going to cover some of the obvious changes to the Standard meta.[^1]
+
+## What's Leaving
+
+We're losing a total of 16 IOTMs and IOTM-likes:
+
+- We're losing the 12 IOTMs of 2024: the Chest Mimic, Spring Shoes, Everfull Dart Holster, Apriling Band Helmet, Mayam Calendar, Mini Kiwi, Roman Candelabra, Tearaway Pants, Sept-Ember Censer, Bat Wings, Peace Turkey, and TakerSpace
+- We're losing 4 IOTM-equivalents: the Black & White Apron meal kit, the Clan Photo Booth, the deed to Oliver's Place, and the unevolved organism
+
+In addition to these, we are also losing a number of permable skills, IOTM derivatives, and pulls:
+
+- We're losing a total of 6 permable skills: Too Cool (+1 cold res), Attract Snakes (+5% combat rate), Hide from Seekers (-5% combat rate), Reindeer Games (+30% init), Master Egg Hunter (+10% item drop), and Holiday Multitasking (3 free crafts per day)
+- We're losing a few useful and interesting softcore pulls: the candy egg deviler (ML/fam XP), the Bowl of Infinite Jelly (buff + turnbloat), thanksgiving ration + easter eggnog (big turnbloat for 1-day attempts), and the lucky moai statuette (for 3x clovers in one pull)
+- We're losing three familiars not yet mentioned -- the Doll Moll, the Quantum Entangler, and the Emberiza Aureola
+- We're losing the free +3 levels to the Spice Ghost via 2024 Crimbo's pumpkin spice whorl
+
+When you combine all of that and organize it by the actual speedrun-relevant goodies we're losing, the losses look something like this:
+
+<Table widths={["11em", "11em", "13em", null]} highlight={{ columns: { 1: "shade" } }}>
+
+| Goodbye to... | Departing IOTM | Worth | 2027 Meta Options |
+| --- | --- | --- | --- |
+| Arbitrary monster summoning | [Chest Mimic](/analysis/2024-01-chest-mimic/) | 11 summons or copies a day | We no longer have _any_ fax-like summons. Ouch! [Peridot](/analysis/2025-05-peridot/) and the crepe paper parachute cape only reach monsters in zones you can access |
+| Easy turn zero leveling | [Sept-Ember Censer](/analysis/2024-09-sept-ember-censer/) | 15-20 turns a run | [Interesting Coin](/analysis/2026-08-interesting-coin/) + embezzlers, or [Meat Shield Maiden](/analysis/2026-09-meat-shield-maiden/) + scaling fights |
+| Airship shortcuts | [Bat Wings](/analysis/2024-10-bat-wings/) | ~10 turns a run | [Acorndion](/analysis/2026-11-legendary-acorndion/)'s underwater -combat is the best new option here |
+| ELG free runs every 30 turns | [Spring Shoes](/analysis/2024-02-spring-shoes/), [Roman Candelabra](/analysis/2024-07-roman-candelabra/) | 6-7 turns a day | Tattered scraps (40-turn timer) or green smoke bombs (25), via [Sword of S-Words](/analysis/2026-06-sword-of-s-words/) |
+| ELR free kills every 30 turns | [Everfull Dart Holster](/analysis/2024-03-dart-holster/) | 6-8 turns a day | Crimbo's new freekill (100-turn timer) |
+| ELP chaining copies every 50 turns | [Roman Candelabra](/analysis/2024-07-roman-candelabra/) | 3-4 turns a day | Nothing with ELP; [Leprecondo](/analysis/2025-03-leprecondo/)'s phosphor traces, Club 'Em Into Next Week, and Crimbo's [Lust Enthusiast](https://wiki.kingdomofloathing.com/Lust_Enthusiast) still give us a few copy sources though |
+| ELY yellow rays every 75 turns | [Roman Candelabra](/analysis/2024-07-roman-candelabra/) | 2-3 turns a day | 3 spitballs/day for 100-turn YRs |
+| Swoops | [Bat Wings](/analysis/2024-10-bat-wings/) | 11 a day, ~5 turns | Club Across, BCZ refracts, [Shrunken Head](/analysis/2025-11-shrunken-head/), [toy Cupid's bow](/analysis/2025-02-toy-cupids-bow/), [Archaeologist's Spade](/analysis/2026-03-archaeologists-spade/) |
+| A chunk of our free run banishes | [Peace Turkey](/analysis/2024-11-peace-turkey/) | 2-3 freerun banishes a run | Leprecondo's pre-workout powder |
+| A chunk of our sneaks | [Apriling Band Helmet](/analysis/2024-04-apriling-band-helmet/) | 3 a day | 6 a day: 3 from the [McHugeLarge ski set](/analysis/2025-01-mchugelarge-skiset/), 3 from [Allied Radio](/analysis/2025-07-allied-radio/) |
+| Most of our -combat rate buffs | Apriling Band Helmet, Peace Turkey, Spring Shoes potion, Crimbo skill | -10%, up to -10%, -5%, -5% | Meat Shield Maiden's stench buff (up to -15%), Leprecondo, Acorndion |
+| Sources of Lucky! | [Apriling Band Helmet](/analysis/2024-04-apriling-band-helmet/) | 3 a day | Hermit clovers, 1 a day from Heartstone LUCK, 1 from a black rose pentacle pull, possibly a few from Astral Energy Drinks |
+| No-fuss island access | [TakerSpace](/analysis/2024-12-takerspace/) | 9 turns a run | Back to the Shore |
+| Bat Hole and bridge help | Bat Wings, Sept-Ember Censer, [Mayam Calendar](/analysis/2024-05-mayam-calendar/) | 7-9 turns a run | One BCZ refract for the sonars, Heartstone for BEAN, Acorndion or Sword of S-Words for bridge parts |
+| Goat cheese | [Mayam Calendar](/analysis/2024-05-mayam-calendar/) | 2 in a 1-day, all 3 in a 2-day | Peridot + Shrunken Head, Heartstone for MILK, or the Choir's collector demon |
+| An enormous amount of easy combat initiative | Bat Wings, Spring Shoes, Dart Holster, and more | ~450% | Leprecondo, Meat Shield Maiden, [Cup of 13s](/analysis/2026-07-cup-of-13s/), Black Rose Garden |
+
+</Table>
+
+## Major Departures
+
+That's a lot of stuff! I'm not going to cover every single one of those in great depth, but there are a few very important losses worth special examination.
+
+### No More Faxes
+
+Losing the ability to summon arbitrary monsters is a **very big deal**. Summons are funny, because you don't necessarily need the overwhelming quantity we've had available with Chest Mimic; many speedsters had trouble filling out 11 useful summons, instead preferring to use 5-6 of those on copies. But there are a lot of important quest helpers that require summons that are no longer available to us:
+
+- Most importantly, **we no longer have an easy way to get ore** for the level 8 quest. Most ore acquisition in the last decade or so has happened via summoning up a Mountain Man (which drops 2 of each ore) and either copying or swooping or otherwise finagling one extra ore of the type you need from that fight. Without that, there are two options. The first is that you simply clover Itznotyerzitz mine using three clovers for three ores. The second is that you actually get your mining outfit via a refracted YR of Some Fish and mine. This is excruciatingly not recommended; mining costs (on average) about 8-10 turns, versus the 3 turn/clover cost of just clovering your ore. Still worse than summoning a Mountain Man and finagling your ore that way, but better than trying to mine!
+- Getting a third Hero Key (i.e., the Boris/Jarlsberg/Pete keys needed for the tower) often is done by summoning a fantasy bandit and fighting it 5 times via copies. That is no longer available to us. In a 2-day HC run, you now need to do the Daily Dungeon twice and do one more 8-bit realm cycle to get your third fat loot token. In a 1-day softcore run, you need to pull key lime pies and ration your stomach space to make sure you can get all the keys you need.
+- Outside of avatar paths, we still have the Manual of Numberology for one frat warrior on D1 to yellow ray for your frat war gear. But in avatar paths, that's gone, instead requiring that you get your war gear the old fashioned way: get the hippy gear, adventure in the frat house on the verge of war with the hippy disguise, and get your gear that way. Luckily, this is probably just going to cost us +1 refract and +1 YR, but it is definitely an annoying extra step.
+
+In addition to these, we lose access to ink bladders (dropped by the giant squid monster), which can be used in underwater zones as an 80% chance free-run. We also lose access to other monsters discussed in our [primer on Faxes and Summons](/analysis/faxes-and-summons/); things like the forest spirit, ghuol whelps, Baa'baa'bu'ran, arbitrary free fight summons, etc. And for seeds that lack a statue monster from the Black Rose Garden, you just don't get access to statuary chunks, losing out on 11 freekills per day. Oof!
+
+### Leveling After Mouthwash
+
+Losing the Sept-Ember Censer is a big deal when it comes to easy leveling. Don't get it twisted, we have a ton of powerful leveling items in standard right now; in particular, TPTB have included major leveling power in virtually every IOTM that's been released in the last 5 months. But nothing that exists has the total lack of tradeoff you get from Mmm-Brr Mouthwash, or the delightful experience of being able to effectively start your run at level 12 with zero effort.
+
+#### Embezzlement Leveling
+
+As discussed in great depth in the [Interesting Coin](/analysis/2026-08-interesting-coin/) post, there's a lot to be said for using the coin's intangible asset as your leveling strategy. Fighting 2-3 embezzlers in the Cobb's Knob treasury with some investment into your meatgain can get you midway through level 11 very early in your run, allowing you to use the level 11 quest unlock as your last nudge of stats needed to hit 12 and unlock the war. There is one big issue: this costs clovers. Ordered by importance, the requisite clovers you need in any given run are:
+
+- 3-4 clovers for unlocking the Red Zeppelin (via sleaze damage route; saves 5-7 turns per clover)
+- 3 clovers for ore during the Mt. McLargeHuge quest (saves 2-3 turns per clover)
+- 1 clover for the Wand of Nagamar (saves 2-3 turns)
+
+As noted in the table earlier, in terms of "free" Lucky! charges, we have 3 natural clovers along with 1 shot of Lucky! via Heartstone, so 4/day. If you spend enough of your Beret buffs on Sleaze Damage to get Zeppelin down to 3 clovers, all you need to do is manually snag your Wand of Nagamar letters to fit 2 embezzler leveling clovers into your route.[^2] In a 2-day hardcore run, you're _probably_ fine. However, this becomes untenable quickly in a 1-day run. You do have the ability to pull clovers, but even spending two pulls on one clover and one pentacle and one pull on an ore to obviate the need for a clover... I mean, that's quite a lot of investment for very little payoff. If there's a way to level that preserves your pulls and lets you avoid some of your Lucky! expenditure, that's probably a better fit for a 1-day softcore run.
+
+#### Beefy Monster Leveling
+
+Good news: there are other ways to level! If you don't have the available clovers to level with intangible assets, all is not lost. The Meat Shield Maiden is a sombrero that also comes with +20% ML, which greatly improves the stats you gain from scaling fights. Luckily, even without faxes, there are multiple ways to generate high-stat monsters that you can target within delay.
+
+- Using the Monodent, you can summon Some Fish at will in any zone for a beefy scaling monster that caps at 10,000 attack
+- Using the Hell's Bell Choir, you can replace a given monster in a zone with knife-faced demons, scaling monsters that cap at 10,000 attack
+- Using the Acorndion and the Monodent in concert, you can add 33 sea cows as natural spawns within a zone you have flooded with the monodent. Sea cows don't scale, but they have 900 HP, 600 attack, and 675 defense; a spectacularly large monster that is likely in the range of the beefy scaling monsters mentioned above for muscle and moxie classes (though perhaps a good deal short for myst classes, given spinal tapas & dial it up to 11 from BCZ)
+
+As noted in the Interesting Coin post, fighting strong scaling monsters used to be the primary way to level in speedruns. The fact that these options can all be placed into delay zones is pretty helpful, giving you a way to burn delay while also advancing your run. Also helpful to this route: a variety of smaller boons from recent IOTMs, like the +50-75 ML from BCZ, the various myst boosts from BCZ (if you're a myst class), and the potions from the Laughing Stock. This is almost inarguably a method that costs more turns than embezzler leveling; even at maximum buff power, I'd expect you'd be getting somewhere in the neighborhood of 250-350 mainstat substats per fight, which requires quite a lot of fights. That's about 33 fights to hit level 11's roughly 10,000 substats; there are a ton of delay turns in a run, and all of these are in delay. So it isn't completely prohibitive to spend that many on your leveling. But it is worth pointing out that there's still significant value in trying to figure out a way to open up the clovers to use embezzler leveling, given the costliness of scaling fight leveling as an alternative.
+
+#### Other Leveling Tools
+
+Beyond these two methods, there are a few little things worth mentioning to help you efficiently level in your runs:
+
+- There are a few solid early-run options for quick statgain.
+  - The Cup of 13s can give you 100-300 substats per quaff using relatively easily available goodies, which is a nice start to your leveling; when you're fighting scaling monsters, it's usually better to start from a higher level to maximize your percentage stat boost buffs and raise the baseline the scaling monsters are scaling from.
+  - Also, the bed of stone roses from the Black Rose Garden adds about 20 of each substat to every rest at your dwelling. We have a decent number of free rests, so you can start off with a few hundred substats from that right away.[^3]
+  - Similarly, Heartstone: BOOM gives about 500-1000 to each stat; remember to cast it early in run to boost your base stats prior to your scaling fights and cut out 3-4 necessary fights from your total.
+- Always remember: you also get stats from simply fighting monsters in the course of your quests and unlocks. In prior metas, I've liked to do things like advancing Spookyraven Manor while leveling. This helps get you a baseline of stats to minimize the number of pure leveling fights you need to do. Helpfully, there's a lot of delay on the second floor of Spookyraven, so there are some obvious places you can shove a few fish for extra stats as you progress to the ballroom.
+
+Also, there's one new pull to consider. 2026 Crimbo introduced a new offhand item and skill that -- in concert -- are worth considering as a leveling pull. The Emetize-Me Emily (gross) is an offhand item that starts each combat with a small stench damage effect, which converts the opposing monster into a stench monster. Normally, this wouldn't matter much; however, this Crimbo ALSO introduced a new skill that gives +20% stat gains against stench-aligned enemies.
+
+This helps you in two ways. First, it obviously helps your overall leveling; our offhand slot isn't particularly constrained this year, so you can almost just look at it as an easy +20% to all stats from fights over every pre-level-12 fight. Second, it lets you turn arbitrarily large scaling monsters into stench-aligned enemies that can hit harder to level up the -com% buff from the Meat Shield Maiden. It's a little bit of a wonky pull, but if it's worth -5% combat for 50 turns + a bunch of leveling help, it might be worth considering.
+
+### Extra Noncombat Swinginess
+
+As of right now, Standard is going to be a lot swingier this year. One of the most annoying things in a run is trying to roll for the noncombats you need when you need them. Recall that noncombat rate has two caps: an overall cap at 35%, and a "soft cap" at 25%. Once you hit 25%, every 5% beyond only counts for 1%. Despite this soft cap of diminishing returns, in recent metas, we've still been able to stack buffs and intrinsics to get to +30-35% noncombat rate when we need to spelunk for noncombats. We don't really have that luxury anymore, though.
+
+<Table compact highlight={{ columns: { 1: "shade" }, cells: [1, 2, 3, 4].map((row) => ({ row, column: 2, color: "bad" })) }}>
+
+| Source | -Combat% | Availability |
+| --- | :-: | --- |
+| Apriling Band Helmet | -10% | Gone |
+| Peace Turkey | up to -10% | Gone |
+| Hide from Seekers (2024 Crimbo skill) | -5% | Gone |
+| Spring Shoes potion | -5% | Gone |
+| Smooth Movements | -5% | Always on, if you have the perm |
+| Sonata of Sneakiness | -5% | Always on, if you have the perm |
+| Meat Shield Maiden | -10% to -15% | 50 turns, once a day |
+| Acorndion (underwater) | -10% | One zone per use |
+| Acorndion (outdoor) | -5% | One zone per use |
+| Mobius Ring potion | -5% | 25 turns |
+| Leprecondo | -5% | 10 turns at a time, hard to control |
+| Spookyraven ballroom song | -5% | Costs a turn to set |
+| Red shoe | -5% | Late in the run |
+
+</Table>
+
+What's left after all the losses is a decent amount, but it's a far cry from where we were previously. In avatar paths where we lack our 10% "free" from perms, we will struggle to cap our noncombat rate at the 25% soft cap, needing to use 1/run sources to scratch out the -com we need. It will be more important than ever to "stack" your noncombat searches together, searching multiple locations in the same window to best utilize these limited buffs and limited sources.
+
+## IOTMs Worth Another Look
+
+In this section, I'm going to revisit a few IOTMs that have experienced significant changes since their release, either through changes to the item itself or through the items released alongside it.
+
+### Heartstone
+
+Back on release, the Heartstone was an easy <TierMark tier={1} /> item, largely due to being a source of wandering freekills via Spooky VHS Tapes. However, in August of 2026, TPTB changed KOL's overall mechanics such that combat items finally respected standard availability rules. This means that Spooky VHS Tapes are no longer usable in Standard runs. This significantly diminishes the value of the Heartstone, especially with Peace Turkey leaving standard as well; one of the best alternate uses was generating handfuls of split pea soup, which are now out-of-standard.
+
+Does this mean Heartstone is useless now? Wouldn't go that far. It isn't a clear-cut tier 1 item anymore, but there are still quite a few important things the Heartstone can do for you, especially given some of the items that have cycled out of standard. Let's break down possible vectors of value:
+
+- **LEVELING**: `Heartstone: BOOM` provides some sorely needed early-run stats to boost your base stats prior to tackling any scaling fights. You can also consider spelling `BUFF` for 20 turns of +20% muscle experience or `SING` for 20 turns of +50% moxie experience; both represent a considerable boost to your leveling.
+- **LUCKY!**: As noted earlier, the `Heartstone: LUCK` skill is much more valuable this year than it was in 2026, given the clover crunch that exists with embezzler leveling and ore clovers adding 5 extra clovers you'd like to use in every run.
+- **FREE RUNS**: You can't get SOUP, but you **can** still get `WRIT` from the Heartstone for a short writ of habeas corpus, a free run that gives 20 turns of Everything Looks Green against pygmies in the Hidden City.
+- **QUESTY ITEMS**: You may not get TAPEs, but you can still get `STEW` (wet stew, L11), `TOMB` (ratchets, L11), `DRUM` (machines, L11), `RUBY` (letter for the wand, L13), `BEAN` (enchanted bean, L4), `PLOT` (amulet of extreme plot significance, L10), and `SACK` (filthy knitted dread sack, L12). Not all of these are worth a lot (in particular, PLOT probably is worse than just refracting in-zone), but most of these are worth thinking about.
+- **BUFFS AND SUCH**: While there are some useful buffs themselves (`VIEW`, `BETA`, and `WARM` probably being the best ones, though init effects via `FURY`, `HIGH`, `BARK`, and `DAMP` might be useful until we get more IOTM initiative), I do want to specifically call out `GIRL` as a neat spelling that gives you a 25 power shirt, helping you unlock new Prismatic Beret buffs.
+- **ZEPPELIN**: Breaking out of the buffs section, you can get +150 sleaze damage from the Heartstone, via `WAYS` (+100) and spelling out any swear word for an additional +50. Given the aforementioned clover crunch, extra sleaze damage to lower the number of noncombats needed for the Zeppelin mob is pretty useful stuff.
+- **GOAT SUMMONING**: People make fun of me for this, but I have insisted for a while that spelling `MILK` in order to get a dairy goat to show up in the Upper Chamber of the pyramid before copying it twice with phosphor traces is a legitimate strategy. This does require essentially holding on the Level 8 quest until nearly the end of the run, but you aren't spending the three clovers on ore early in your run anyway. And the Level 8 quest is insanely short, requiring just about 10 turns to complete.[^4]
+
+This is still quite a lot. I don't think this is an obvious 7-15 turns-saved-per-day item anymore, but it is still clearly valuable to an intrepid speedster willing to put in the effort. I'd probably deem it a <TierMark tier={2} /> item at this point; a bit short of 7 turns per day, but still quite a lot of value. (And, importantly, it can flexibly fill in for gaps in the current set with all the buffs and item generation.)
+
+### Monodent of the Sea
+
+The Monodent is hilarious. At the time it came out, I loved it, but didn't really see a _ton_ of immediate use for it. TPTB went all Michael Jordan on us and took that personally, making the vast majority of IOTMs since the Monodent have some amount of direct synergy with it. In fact, screw it. I'm just going to cover every single IOTM minted since its release. That'll demonstrate this better than a paragraph would. Using 🔱 for major synergy, 🐟 for minor synergy, and ❌ for no synergy:
+
+<Table widths={["6.5em", "12em", "5.5em", null]} highlight={{ columns: { IOTM: "shade" } }}>
+
+| Released | IOTM | Synergy | Explanation |
+| --- | --- | :-: | --- |
+| Oct 2025 | [Blood Cubic Zirconia](/analysis/2025-10-blood-cubic-zirconia/) | 🔱 | Refracted Gaze on a summoned fish gets you every drop in a zone |
+| Nov 2025 | [Shrunken Head](/analysis/2025-11-shrunken-head/) | 🐟 | A giant scaling monster is great at killing your zombie, and two fights in one combat means an extra shot at hitting it |
+| Dec 2025 | [Skeleton of Crimbo Past](/analysis/2025-12-skeleton-of-crimbo-past/) | 🐟 | Turns 0% knucklebone monsters into 30% knucklebone monsters! |
+| Jan 2026 | [Eternity Codpiece](/analysis/2026-01-eternity-codpiece/) | ❌ | Nothing |
+| Jan 2026 | [Legendary Seal-Clubbing Club](/analysis/2026-01-legendary-seal-clubbing-club/) | ❌ | Nothing |
+| Feb 2026 | [Heartstone](/analysis/2026-02-heartstone/) | 🐟 | All-day toggling banishes help you find the right letters |
+| Mar 2026 | [Archaeologist's Spade](/analysis/2026-03-archaeologists-spade/) | 🐟 | Very minor, but using it on a spade fight with 0 adventures left can increment your effects without spending a turn |
+| Apr 2026 | [Baseball Diamond](/analysis/2026-04-baseball-diamond/) | 🔱 | Its free monster coercion makes 9 fish a day free in delay, which rules; the ML and deleveler are nice with fish, too |
+| May 2026 | [Legendary Pasta Wand](/analysis/2026-05-legendary-pasta-wand/) | ❌ | Nothing |
+| Jun 2026 | [Sword of S-Words](/analysis/2026-06-sword-of-s-words/) | 🔱 | Bladdermaxxing: summon a Giant Squid, S-Word its ink bladders, then use them in a zone you've flooded (RIP until summons return, tho) |
+| Jul 2026 | [Cup of 13s](/analysis/2026-07-cup-of-13s/) | 🐟 | Some Fish drops fish scales en masse, and those are pretty good ingredients |
+| Aug 2026 | [Portable Laughing Stock](/analysis/2026-07-portable-laughing-stock/) | 🔱 | Massive +% stat gains, meet infinite scaling fights |
+| Aug 2026 | [Interesting Coin](/analysis/2026-08-interesting-coin/) | ❌ | Nothing |
+| Sep 2026 | [Meat Shield Maiden](/analysis/2026-09-meat-shield-maiden/) | 🐟 | +20% ML means more stats from every fish, and the +mus/mys/mox buffs make the fish bigger |
+| Oct 2026 | [Black Rose Garden](/analysis/2026-10-black-rose-garden/) | ❌ | Nothing |
+| Nov 2026 | [Legendary Acorndion](/analysis/2026-11-legendary-acorndion/) | 🔱 | Flood a zone, then use an underwater acorn there for -10% combat or more banishes |
+| Dec 2026 | [Hell's Bell Choir](/analysis/2026-12-hells-bell-choir/) | 🐟 | All-day toggling banishes help you find the right demon |
+
+</Table>
+
+Look. On release, the Monodent was pretty low-tier. That's over. It's sick as hell now. I'd say <TierMark tier={2} /> is fair; without anything else, it's still a little minimally useful, but it synergizes with such a wide array of other IOTMs that it's a cornerstone of multiple powerful strategies and a must-have for basically every speedrunner at this point. Awesome IOTM.
+
+## Conclusion
+
+There's a lot of fun new optimization that pops up in a new year. We don't even know what kind of fun nonsense TPTB are going to release in IOTMs, nerfs, and balance changes this year. That's the fun of it all! I hope you all have enjoyed this not-so-short preview of the 2027 Standard meta. My guess is that most of the elements here are going to be largely irrelevant by the end of the year's runs; I'd be a bit surprised if we never get a monster summoner this year, or some more Lucky!, or some help with noncombats. Hopefully this analysis still provides a nice starting point as everyone rips up their planning sheets from 2026 and dives into the new Standard set.
+
+[^1]: This should dovetail nicely into our next edition of Passing Time, our yearly Jan/Feb/Mar ascension contest. Yes, it is coming; expect that to be posted at some point in the next week or two!
+
+[^2]: Or, alternatively, you can just take Astral Energy Drinks. It is worth pointing out that at 5 spleen a pop, AEDs are worth about 1.6 freeruns (since Punch Out charges via Leprecondo cost 3 spleen), and you lose a lot of easy turnbloat from Astral Pilsners. So it's a big tradeoff!
+
+[^3]: To wit: we have 5 from the CyberRealm skill SLEEP(5), 1 from Disco Nap, 2 from Adventurer of Leisure, and 5 from Sloth Enthusiast from 2026 Crimbo. That's 13 free rests in total, so 260 substats to each stat from your bed of stone roses right off the bat. (Though I probably would save a rest or two in case of emergency...)
+
+[^4]: The only downside: you can't do this if you visit Shen Copperhead on D1, because D1 Shen Snakes include the Frozen Solid Snake in the Lair of the Ninja Snowman, which requires you to have advanced past dairy goats. I think this is still viable for most runs, though; D2 Shen Snakes include the Frattlesnake (perfectly fine, just get one Blech House activation), the Snakeleton (perfectly fine, use Archaeologist's Spade to freely burn the delay), and the Snake With Like Ten Heads (perfectly fine, you have to unlock/refract Hole in the Sky anyway).
